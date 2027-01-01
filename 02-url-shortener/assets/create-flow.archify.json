@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Create a short URL",
+  "legend": {
+   "entries": {
+    "security": {
+     "label": "code taken"
+    }
+   }
+  },
+  "locale": "en",
+  "output": "03-create-flow/03-create-flow.html",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "c",
+   "type": "external",
+   "label": "Client",
+   "sublabel": "link creator"
+  },
+  {
+   "id": "s",
+   "type": "backend",
+   "label": "Server",
+   "sublabel": "validates, makes code"
+  },
+  {
+   "id": "d",
+   "type": "database",
+   "label": "PostgreSQL",
+   "sublabel": "unique short_code"
+  }
+ ],
+ "segments": [
+  {
+   "from": 160,
+   "to": 260,
+   "label": "1. Request"
+  },
+  {
+   "from": 280,
+   "to": 400,
+   "label": "2. Save"
+  },
+  {
+   "from": 420,
+   "to": 490,
+   "label": "3. Answer"
+  }
+ ],
+ "messages": [
+  {
+   "from": "c",
+   "to": "s",
+   "y": 190,
+   "label": "POST /urls",
+   "variant": "emphasis",
+   "note": "Check the URL format, then use the alias or generate a code"
+  },
+  {
+   "from": "s",
+   "to": "d",
+   "y": 310,
+   "label": "Insert code and URL",
+   "variant": "emphasis"
+  },
+  {
+   "from": "d",
+   "to": "s",
+   "y": 340,
+   "label": "Saved",
+   "variant": "return"
+  },
+  {
+   "from": "d",
+   "to": "s",
+   "y": 372,
+   "label": "Code already exists",
+   "variant": "security"
+  },
+  {
+   "from": "s",
+   "to": "c",
+   "y": 445,
+   "label": "201 with short URL",
+   "variant": "return"
+  },
+  {
+   "from": "s",
+   "to": "c",
+   "y": 476,
+   "label": "409 if alias is taken",
+   "variant": "security"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "s",
+   "from": 190,
+   "to": 481,
+   "type": "backend"
+  },
+  {
+   "participant": "d",
+   "from": 310,
+   "to": 377,
+   "type": "database"
+  }
+ ]
+}

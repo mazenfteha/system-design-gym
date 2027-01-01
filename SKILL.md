@@ -178,7 +178,24 @@ system-design-gym/
 └── ...
 ```
 
-Keep every doc short. Use Mermaid for diagrams inside docs and Archify for README illustrations. Store each Archify illustration as an SVG, its HTML, and its `.archify.json` source.
+### Larger systems
+
+Problems studied from Hello Interview, such as the URL shortener, use these sections instead. Write them in our own words, with our own Archify diagrams and a credit link.
+
+```text
+02-url-shortener/
+├── README.md
+├── 01-requirements.md          (functional and non-functional)
+├── 02-core-entities.md
+├── 03-api-design.md
+├── 04-high-level-design.md
+├── 05-deep-dives.md
+└── assets/
+```
+
+### Style
+
+Keep every doc short. Everyday features use Mermaid for diagrams inside docs and Archify for README illustrations. Larger systems use Archify throughout. Store each Archify illustration as an SVG, its HTML, and its `.archify.json` source.
 
 ### READMEs
 

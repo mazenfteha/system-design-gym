@@ -9,7 +9,7 @@ System design practice, one problem at a time. Each problem starts with the requ
 | # | Problem | Main lesson | Status |
 |---|---|---|---|
 | 01 | [Appointment Booking](01-appointment-booking/) | Race conditions: lock before you check | Design complete, demo in progress |
-| 02 | URL Shortener | Short codes, fast redirects, and scaling reads | Next |
+| 02 | [URL Shortener](02-url-shortener/) | Unique codes, and designing for far more reads than writes | Design complete, implementation next |
 
 ## Principles
 

@@ -1,0 +1,156 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Scaled design: reads and writes grow separately",
+  "locale": "en",
+  "output": "07-scaled-architecture/07-scaled-architecture.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "grid"
+ },
+ "components": [
+  {
+   "id": "creator",
+   "type": "external",
+   "icon": "person",
+   "label": "Link creator",
+   "sublabel": "Few requests",
+   "row": 0,
+   "col": 0
+  },
+  {
+   "id": "visitor",
+   "type": "external",
+   "icon": "globe",
+   "label": "Link visitor",
+   "sublabel": "About 1,000x more",
+   "row": 2,
+   "col": 0
+  },
+  {
+   "id": "gw",
+   "type": "backend",
+   "icon": "gateway",
+   "label": "API gateway",
+   "sublabel": "Routes and balances",
+   "row": 1,
+   "col": 1
+  },
+  {
+   "id": "write",
+   "type": "backend",
+   "icon": "edit",
+   "label": "Write service",
+   "sublabel": "Creates short codes",
+   "row": 0,
+   "col": 2
+  },
+  {
+   "id": "read",
+   "type": "backend",
+   "icon": "server",
+   "label": "Read service",
+   "sublabel": "Redirects",
+   "row": 2,
+   "col": 2
+  },
+  {
+   "id": "counter",
+   "type": "database",
+   "icon": "key",
+   "label": "Redis counter",
+   "sublabel": "Hands out batches",
+   "row": 0,
+   "col": 3
+  },
+  {
+   "id": "primary",
+   "type": "database",
+   "icon": "database",
+   "label": "PostgreSQL primary",
+   "sublabel": "Unique short_code",
+   "row": 1,
+   "col": 3
+  },
+  {
+   "id": "replica",
+   "type": "database",
+   "icon": "sync",
+   "label": "PostgreSQL replica",
+   "sublabel": "Copy for reads",
+   "row": 2,
+   "col": 3
+  },
+  {
+   "id": "cache",
+   "type": "database",
+   "icon": "cache",
+   "label": "Redis cache",
+   "sublabel": "Popular links",
+   "row": 3,
+   "col": 2
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "creator",
+   "to": "gw",
+   "label": "POST /urls"
+  },
+  {
+   "id": "b",
+   "from": "visitor",
+   "to": "gw",
+   "label": "GET /{code}",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c",
+   "from": "gw",
+   "to": "write",
+   "label": "Create"
+  },
+  {
+   "id": "d",
+   "from": "gw",
+   "to": "read",
+   "label": "Redirect",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e",
+   "from": "write",
+   "to": "counter",
+   "label": "Reserve 1,000"
+  },
+  {
+   "id": "f",
+   "from": "write",
+   "to": "primary",
+   "label": "Save link"
+  },
+  {
+   "id": "g",
+   "from": "read",
+   "to": "cache",
+   "label": "Check first",
+   "variant": "emphasis"
+  },
+  {
+   "id": "h",
+   "from": "read",
+   "to": "replica",
+   "label": "On cache miss"
+  },
+  {
+   "id": "i",
+   "from": "primary",
+   "to": "replica",
+   "label": "Replicate",
+   "variant": "dashed"
+  }
+ ]
+}

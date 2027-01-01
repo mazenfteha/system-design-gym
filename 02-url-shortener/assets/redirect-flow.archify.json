@@ -1,0 +1,125 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Follow a short URL",
+  "legend": {
+   "entries": {
+    "security": {
+     "label": "not found or expired"
+    }
+   }
+  },
+  "locale": "en",
+  "output": "04-redirect-flow/04-redirect-flow.html",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "b",
+   "type": "external",
+   "label": "Browser",
+   "sublabel": "link visitor"
+  },
+  {
+   "id": "s",
+   "type": "backend",
+   "label": "Server",
+   "sublabel": "decides the answer"
+  },
+  {
+   "id": "d",
+   "type": "database",
+   "label": "PostgreSQL",
+   "sublabel": "primary key lookup"
+  },
+  {
+   "id": "t",
+   "type": "external",
+   "label": "Long URL",
+   "sublabel": "original site"
+  }
+ ],
+ "segments": [
+  {
+   "from": 160,
+   "to": 280,
+   "label": "1. Look up"
+  },
+  {
+   "from": 300,
+   "to": 395,
+   "label": "2. Active link"
+  },
+  {
+   "from": 415,
+   "to": 490,
+   "label": "3. No active link"
+  }
+ ],
+ "messages": [
+  {
+   "from": "b",
+   "to": "s",
+   "y": 190,
+   "label": "GET /{code}",
+   "variant": "emphasis"
+  },
+  {
+   "from": "s",
+   "to": "d",
+   "y": 220,
+   "label": "Find short_code",
+   "variant": "emphasis"
+  },
+  {
+   "from": "d",
+   "to": "s",
+   "y": 250,
+   "label": "Row or nothing",
+   "variant": "return"
+  },
+  {
+   "from": "s",
+   "to": "b",
+   "y": 330,
+   "label": "302 with long URL",
+   "variant": "return"
+  },
+  {
+   "from": "b",
+   "to": "t",
+   "y": 370,
+   "label": "Browser follows redirect",
+   "variant": "emphasis"
+  },
+  {
+   "from": "s",
+   "to": "b",
+   "y": 445,
+   "label": "404 if unknown",
+   "variant": "security"
+  },
+  {
+   "from": "s",
+   "to": "b",
+   "y": 476,
+   "label": "410 if expired",
+   "variant": "security"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "s",
+   "from": 190,
+   "to": 481,
+   "type": "backend"
+  },
+  {
+   "participant": "d",
+   "from": 220,
+   "to": 255,
+   "type": "database"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Basic design: one server, one database",
+  "locale": "en",
+  "output": "02-basic-architecture/02-basic-architecture.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "grid"
+ },
+ "components": [
+  {
+   "id": "creator",
+   "type": "external",
+   "icon": "person",
+   "label": "Link creator",
+   "sublabel": "Web or mobile app",
+   "row": 0,
+   "col": 0
+  },
+  {
+   "id": "visitor",
+   "type": "external",
+   "icon": "globe",
+   "label": "Link visitor",
+   "sublabel": "Any browser",
+   "row": 1,
+   "col": 0
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "icon": "server",
+   "label": "Server",
+   "sublabel": "Create and redirect",
+   "row": 0,
+   "col": 1
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "icon": "database",
+   "label": "PostgreSQL",
+   "sublabel": "Code to long URL",
+   "row": 0,
+   "col": 2
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "creator",
+   "to": "server",
+   "label": "POST /urls",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b",
+   "from": "visitor",
+   "to": "server",
+   "label": "GET /{code}",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c",
+   "from": "server",
+   "to": "visitor",
+   "label": "302 redirect"
+  },
+  {
+   "id": "d",
+   "from": "server",
+   "to": "db",
+   "label": "Save or find code",
+   "variant": "emphasis"
+  }
+ ]
+}

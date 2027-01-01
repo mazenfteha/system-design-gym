@@ -1,0 +1,151 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Redirect with a cache",
+  "legend": {
+   "entries": {
+    "security": {
+     "label": "cache miss"
+    },
+    "dashed": {
+     "label": "fill cache"
+    }
+   }
+  },
+  "locale": "en",
+  "output": "05-cached-redirect/05-cached-redirect.html",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "b",
+   "type": "external",
+   "label": "Browser",
+   "sublabel": "link visitor"
+  },
+  {
+   "id": "r",
+   "type": "backend",
+   "label": "Read service",
+   "sublabel": "cache first"
+  },
+  {
+   "id": "c",
+   "type": "database",
+   "label": "Redis cache",
+   "sublabel": "popular links"
+  },
+  {
+   "id": "d",
+   "type": "database",
+   "label": "PostgreSQL",
+   "sublabel": "source of truth"
+  }
+ ],
+ "segments": [
+  {
+   "from": 160,
+   "to": 298,
+   "label": "1. Cache hit: most clicks"
+  },
+  {
+   "from": 318,
+   "to": 550,
+   "label": "2. Cache miss"
+  }
+ ],
+ "messages": [
+  {
+   "from": "b",
+   "to": "r",
+   "y": 190,
+   "label": "GET /{code}",
+   "variant": "emphasis"
+  },
+  {
+   "from": "r",
+   "to": "c",
+   "y": 220,
+   "label": "Get code",
+   "variant": "emphasis"
+  },
+  {
+   "from": "c",
+   "to": "r",
+   "y": 250,
+   "label": "Long URL",
+   "variant": "return"
+  },
+  {
+   "from": "r",
+   "to": "b",
+   "y": 280,
+   "label": "302 redirect",
+   "variant": "return"
+  },
+  {
+   "from": "b",
+   "to": "r",
+   "y": 348,
+   "label": "GET /{code}",
+   "variant": "emphasis"
+  },
+  {
+   "from": "r",
+   "to": "c",
+   "y": 378,
+   "label": "Get code",
+   "variant": "emphasis"
+  },
+  {
+   "from": "c",
+   "to": "r",
+   "y": 408,
+   "label": "Not cached",
+   "variant": "security"
+  },
+  {
+   "from": "r",
+   "to": "d",
+   "y": 438,
+   "label": "Find short_code",
+   "variant": "emphasis"
+  },
+  {
+   "from": "d",
+   "to": "r",
+   "y": 468,
+   "label": "Row",
+   "variant": "return"
+  },
+  {
+   "from": "r",
+   "to": "c",
+   "y": 498,
+   "label": "Save until expiry",
+   "variant": "dashed"
+  },
+  {
+   "from": "r",
+   "to": "b",
+   "y": 530,
+   "label": "302 redirect",
+   "variant": "return"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "r",
+   "from": 190,
+   "to": 285,
+   "type": "backend"
+  },
+  {
+   "participant": "r",
+   "from": 348,
+   "to": 535,
+   "type": "backend"
+  }
+ ]
+}

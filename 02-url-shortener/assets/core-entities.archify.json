@@ -1,0 +1,83 @@
+{
+ "schema_version": 1,
+ "diagram_type": "erd",
+ "meta": {
+  "title": "URL shortener data model",
+  "locale": "en",
+  "output": "01-core-entities/01-core-entities.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "grid"
+ },
+ "entities": [
+  {
+   "id": "users",
+   "label": "users",
+   "sublabel": "accounts come later",
+   "row": 0,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "bigint",
+     "key": "pk"
+    },
+    {
+     "name": "email",
+     "type": "text",
+     "key": "uk"
+    },
+    {
+     "name": "created_at",
+     "type": "timestamptz"
+    }
+   ]
+  },
+  {
+   "id": "urls",
+   "label": "urls",
+   "sublabel": "one row per short link",
+   "row": 0,
+   "col": 1,
+   "attributes": [
+    {
+     "name": "short_code",
+     "type": "text",
+     "key": "pk"
+    },
+    {
+     "name": "long_url",
+     "type": "text"
+    },
+    {
+     "name": "expires_at",
+     "type": "timestamptz, null"
+    },
+    {
+     "name": "created_by",
+     "type": "bigint, null",
+     "key": "fk",
+     "references": "users.id"
+    },
+    {
+     "name": "created_at",
+     "type": "timestamptz"
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "id": "r1",
+   "from": "users",
+   "to": "urls",
+   "label": "creates",
+   "fromCardinality": "one",
+   "fromOptional": true,
+   "toCardinality": "many",
+   "toOptional": true,
+   "identifying": false
+  }
+ ]
+}

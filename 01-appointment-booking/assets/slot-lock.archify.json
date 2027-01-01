@@ -1,0 +1,22 @@
+{"schema_version":1,"diagram_type":"sequence","meta":{"title":"Same second: a doctor blocks a slot while a patient books it","locale":"en","output":"lock/slot-lock.html","quality_profile":"showcase","legend":{"entries":{"security":{"label":"waits or rejected"},"emphasis":{"label":"lock holder"}}}},
+"participants":[
+{"id":"doctor","type":"external","label":"Doctor","sublabel":"wants the slot off"},
+{"id":"blockreq","type":"backend","label":"Block request","sublabel":"API transaction A"},
+{"id":"slot","type":"database","label":"Slot row","sublabel":"PostgreSQL, one lock"},
+{"id":"bookreq","type":"backend","label":"Book request","sublabel":"API transaction B"},
+{"id":"patient","type":"external","label":"Patient","sublabel":"wants the slot"}],
+"segments":[{"from":160,"to":325,"label":"1. Both want the same slot"},{"from":345,"to":445,"label":"2. The lock holder decides"},{"from":465,"to":545,"label":"3. The other reads the truth"}],
+"messages":[
+{"id":"m1","from":"doctor","to":"blockreq","y":190,"label":"Block slot"},
+{"id":"m2","from":"patient","to":"bookreq","y":190,"label":"Book slot"},
+{"id":"m3","from":"blockreq","to":"slot","y":225,"label":"Lock row","variant":"emphasis"},
+{"id":"m4","from":"bookreq","to":"slot","y":260,"label":"Lock row","variant":"security","note":"Already locked, so this request waits"},
+{"id":"m5","from":"blockreq","to":"slot","y":375,"label":"No booking: set BLOCKED","variant":"emphasis"},
+{"id":"m6","from":"blockreq","to":"slot","y":405,"label":"Commit, release lock","variant":"emphasis"},
+{"id":"m7","from":"blockreq","to":"doctor","y":430,"label":"200 Blocked","variant":"return"},
+{"id":"m8","from":"slot","to":"bookreq","y":495,"label":"Lock granted: BLOCKED","variant":"return"},
+{"id":"m9","from":"bookreq","to":"patient","y":525,"label":"409 SLOT_BLOCKED","variant":"security"}],
+"activations":[{"participant":"blockreq","from":190,"to":435,"type":"backend"},{"participant":"bookreq","from":190,"to":530,"type":"backend"}],
+"cards":[
+{"dot":"emerald","title":"If the patient locks first","items":["The booking is created, and the doctor gets 409 SLOT_BOOKED instead."]},
+{"dot":"rose","title":"Without the lock","items":["Both checks can pass, leaving the slot blocked and booked at the same time.","The unique constraint can't catch this, because there is only one booking."]}]}

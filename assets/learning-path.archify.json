@@ -1,0 +1,19 @@
+{"schema_version":2,"diagram_type":"workflow","meta":{"title":"How every problem is practiced","locale":"en","output":"path/learning-path.html","quality_profile":"showcase","legend":{"entries":{"external":{"label":"Input"},"backend":{"label":"Design work"},"frontend":{"label":"Output"},"security":{"label":"Weak spot"}}}},
+"lanes":[{"id":"main","label":"From problem to demo"},{"id":"EX","label":"When the design breaks","variant":"exception"}],
+"mainPath":["problem","req","design","stress","docs","demo"],
+"nodes":[
+{"id":"problem","lane":"main","col":0,"type":"external","icon":"flag","label":"Problem","sublabel":"Real feature"},
+{"id":"req","lane":"main","col":1,"type":"backend","icon":"filter","label":"Requirements","sublabel":"Rules first"},
+{"id":"design","lane":"main","col":2,"type":"backend","icon":"database","label":"Design","sublabel":"Data and API"},
+{"id":"stress","lane":"main","col":3,"type":"backend","icon":"search","label":"Stress test","sublabel":"What can break?"},
+{"id":"docs","lane":"main","col":4,"type":"frontend","icon":"doc","label":"Document","sublabel":"Flows, diagrams"},
+{"id":"demo","lane":"main","col":5,"type":"frontend","icon":"terminal","label":"Demo","sublabel":"Code and tests"},
+{"id":"fix","lane":"EX","col":3,"type":"security","icon":"failure","label":"Weak spot","sublabel":"Race, retry, scale"}],
+"edges":[
+{"id":"e1","from":"problem","to":"req","label":"Clarify","variant":"emphasis"},
+{"id":"e2","from":"req","to":"design","label":"Model","variant":"emphasis"},
+{"id":"e3","from":"design","to":"stress","label":"Attack","variant":"emphasis"},
+{"id":"e4","from":"stress","to":"docs","label":"Holds","variant":"emphasis"},
+{"id":"e5","from":"docs","to":"demo","label":"Build","variant":"emphasis"},
+{"id":"e6","from":"stress","to":"fix","label":"Breaks","role":"error","variant":"security"},
+{"id":"e7","from":"fix","to":"design","label":"Fix the design","role":"return"}]}

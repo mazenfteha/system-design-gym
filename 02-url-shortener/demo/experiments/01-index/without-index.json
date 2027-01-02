@@ -1,0 +1,9 @@
+{
+  "requests": 1705,
+  "requests_per_second": 56.08,
+  "p50_ms": 343.58,
+  "p95_ms": 602.69,
+  "p99_ms": 736.66,
+  "max_ms": 1053.19,
+  "error_percent": 0
+}

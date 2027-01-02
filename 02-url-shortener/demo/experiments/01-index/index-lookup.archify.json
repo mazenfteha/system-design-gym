@@ -1,0 +1,18 @@
+{"schema_version":2,"diagram_type":"workflow","meta":{"title":"Finding one link among 1 million","locale":"en","output":"archify-build/index-lookup.html","quality_profile":"showcase","legend":{"entries":{"external":{"label":"Request"},"security":{"label":"Without the index"},"backend":{"label":"With the index"}}}},
+"lanes":[{"id":"without","label":"Without the index"},{"id":"with","label":"With the index"}],
+"mainPath":["request","lookup","lookup_time","lookup_load"],
+"nodes":[
+{"id":"request","lane":"with","col":0,"type":"external","icon":"flag","label":"GET /6idy","sublabel":"1 of 1M links"},
+{"id":"scan","lane":"without","col":1,"type":"security","icon":"search","label":"Scan table","sublabel":"10,306 pages"},
+{"id":"scan_time","lane":"without","col":2,"type":"security","icon":"database","label":"42.97 ms","sublabel":"One query"},
+{"id":"scan_load","lane":"without","col":3,"type":"security","icon":"terminal","label":"56 req/s","sublabel":"p95 603 ms"},
+{"id":"lookup","lane":"with","col":1,"type":"backend","icon":"filter","label":"Use index","sublabel":"4 pages"},
+{"id":"lookup_time","lane":"with","col":2,"type":"backend","icon":"database","label":"0.07 ms","sublabel":"One query"},
+{"id":"lookup_load","lane":"with","col":3,"type":"backend","icon":"terminal","label":"1,554 req/s","sublabel":"p95 18 ms"}],
+"edges":[
+{"id":"e1","from":"request","to":"lookup","label":"Index","variant":"emphasis"},
+{"id":"e2","from":"lookup","to":"lookup_time","label":"Finds","variant":"emphasis"},
+{"id":"e3","from":"lookup_time","to":"lookup_load","label":"20 users","variant":"emphasis"},
+{"id":"e4","from":"request","to":"scan","label":"No index","role":"branch","variant":"security"},
+{"id":"e5","from":"scan","to":"scan_time","label":"Finds","variant":"security"},
+{"id":"e6","from":"scan_time","to":"scan_load","label":"20 users","variant":"security"}]}

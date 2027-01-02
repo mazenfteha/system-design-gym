@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { config } from "../config";
+import { isReserved } from "../lib/reserved";
 import { createShortUrl, findLongUrl } from "../services/urls";
 
 // Only web addresses are allowed, so links like "javascript:..." are rejected.
@@ -31,6 +32,27 @@ const createUrlRoute = createRoute({
                 .string()
                 .refine(isWebUrl, "long_url must be an http or https URL")
                 .openapi({ example: "https://www.example.com/articles/1" }),
+              custom_alias: z
+                .string()
+                .regex(
+                  /^[0-9a-zA-Z_-]{3,30}$/,
+                  "custom_alias must be 3-30 letters, numbers, dashes or underscores",
+                )
+                .refine((alias) => !isReserved(alias), "This alias is reserved")
+                .optional()
+                .openapi({ example: "my-event" }),
+              expires_at: z
+                .string()
+                .datetime({
+                  offset: true,
+                  message: "expires_at must be an ISO date with a time zone",
+                })
+                .refine(
+                  (date) => Date.parse(date) > Date.now(),
+                  "expires_at must be in the future",
+                )
+                .optional()
+                .openapi({ example: "2030-06-01T00:00:00Z" }),
             })
             .openapi("CreateUrl"),
         },
@@ -53,7 +75,11 @@ const createUrlRoute = createRoute({
       },
     },
     400: {
-      description: "The long URL isn't valid",
+      description: "The long URL, alias, or date isn't valid",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
+    409: {
+      description: "The alias is already taken",
       content: { "application/json": { schema: ErrorSchema } },
     },
   },
@@ -75,6 +101,10 @@ const followUrlRoute = createRoute({
       description: "Unknown code",
       content: { "application/json": { schema: ErrorSchema } },
     },
+    410: {
+      description: "The link has expired",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
   },
 });
 
@@ -89,19 +119,35 @@ export const urlRoutes = new OpenAPIHono({
 });
 
 urlRoutes.openapi(createUrlRoute, async (c) => {
-  const { long_url } = c.req.valid("json");
-  const shortCode = await createShortUrl(long_url);
+  const { long_url, custom_alias, expires_at } = c.req.valid("json");
+  const shortCode = await createShortUrl({
+    longUrl: long_url,
+    customAlias: custom_alias,
+    expiresAt: expires_at ? new Date(expires_at) : undefined,
+  });
+  if (shortCode === null) {
+    return c.json(
+      { error: "ALIAS_TAKEN", message: "This alias is already taken" },
+      409,
+    );
+  }
   return c.json({ short_url: `${config.baseUrl}/${shortCode}` }, 201);
 });
 
 urlRoutes.openapi(followUrlRoute, async (c) => {
   const { short_code } = c.req.valid("param");
-  const longUrl = await findLongUrl(short_code);
-  if (longUrl === null) {
+  const found = await findLongUrl(short_code);
+  if (found.status === "not_found") {
     return c.json(
       { error: "NOT_FOUND", message: "This short URL doesn't exist" },
       404,
     );
   }
-  return c.redirect(longUrl, 302);
+  if (found.status === "expired") {
+    return c.json(
+      { error: "EXPIRED", message: "This short URL has expired" },
+      410,
+    );
+  }
+  return c.redirect(found.longUrl, 302);
 });
